@@ -15,18 +15,24 @@ ENTRY = (
 )
 
 
-def main() -> None:
-    # The bounty caps the entry at 140 characters; fail loudly rather
-    # than ship an over-long line if the text is ever edited.
-    if not 1 <= len(ENTRY) <= 140:
-        raise ValueError(f"entry is {len(ENTRY)} characters, cap is 140")
-    if "\n" in ENTRY or ENTRY != ENTRY.strip():
+def check_entry(text: str) -> str:
+    """Guard the sealed scorer's contract before anything is written."""
+    if not 1 <= len(text) <= 140:
+        raise ValueError(f"entry is {len(text)} characters, cap is 140")
+    if "\n" in text or text != text.strip():
         raise ValueError("entry must be one clean line, no stray whitespace")
+    if not text.strip():
+        raise ValueError("entry must not be only whitespace")
+    return text
+
+
+def main() -> None:
+    entry = check_entry(ENTRY)
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
     with open(output_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+        f.write(entry)
 
 
 if __name__ == "__main__":
