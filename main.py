@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """Funniest Excuse for Sleeping Through Your Alarm.
 
-The joke: the sleeper heard the alarm fine. The problem was that, in the
-dream, the cat was finally apologising -- for the vase, for the sofa, and
-for every 4 a.m. face-sitting since 2017. That apology was nine years
-overdue, and cats do not apologise twice, so waking up mid-sentence would
-have let her off the hook. The only sane choice was to stay asleep and
-let her finish.
+The joke: the sleeper heard the alarm perfectly well. The problem was
+that, in the dream, he had just won the argument with his brother from
+2019 -- seven years of being right, finally conceded -- and his brother
+was reaching for his wallet. Nobody wakes up before the payment lands.
 """
 
 import os
 
 ENTRY = (
-    "In my dream my cat apologised for the vase, the sofa, and every "
-    "4 a.m. face-sitting since 2017. Nine years. I let her finish."
+    "I heard the alarm. In my dream I'd just won the argument with my "
+    "brother from 2019, and he was reaching for his wallet."
 )
 
 
