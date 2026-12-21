@@ -17,6 +17,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # The bounty caps the entry at 140 characters; fail loudly rather
+    # than ship an over-long line if the text is ever edited.
+    if not 1 <= len(ENTRY) <= 140:
+        raise ValueError(f"entry is {len(ENTRY)} characters, cap is 140")
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
