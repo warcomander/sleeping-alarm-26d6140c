@@ -22,6 +22,8 @@ def main() -> None:
     # than ship an over-long line if the text is ever edited.
     if not 1 <= len(ENTRY) <= 140:
         raise ValueError(f"entry is {len(ENTRY)} characters, cap is 140")
+    if "\n" in ENTRY or ENTRY != ENTRY.strip():
+        raise ValueError("entry must be one clean line, no stray whitespace")
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
